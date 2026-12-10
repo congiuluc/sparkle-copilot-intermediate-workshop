@@ -2,6 +2,8 @@
   // Estensioni consigliate per il workshop GitHub Copilot Intermediate.
   "recommendations": [
     "GitHub.copilot-chat",
-    "ms-python.python"
+    "ms-python.python",
+    "ms-dotnettools.csdevkit",
+    "vscjava.vscode-java-pack"
   ]
 }

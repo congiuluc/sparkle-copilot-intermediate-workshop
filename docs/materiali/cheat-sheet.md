@@ -60,7 +60,7 @@ Costi: review su PR circa 0,25 $ (Lite), 1,50 $ (Balanced), 10 $ (Max) in AI cre
 {
   "mcpServers": {
     "github": { "type": "http", "url": "https://copilot-api.SUBDOMAIN.ghe.com/mcp" },
-    "sparkle-network": { "type": "stdio", "command": "python", "args": ["tools/network_mcp_server.py"], "tools": ["*"] }
+    "sparkle-network": { "type": "stdio", "command": "python", "args": ["src/python/tools/network_mcp_server.py"], "tools": ["*"] }
   }
 }
 ```

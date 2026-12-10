@@ -3,14 +3,14 @@
 
 Serve quando pytest non è installabile (es. macchina ponte senza accesso a PyPI).
 Supporta il sottoinsieme di pytest usato nei lab: funzioni e classi ``test_*``,
-fixture semplici (anche da ``tests/conftest.py`` e con ``yield``),
+fixture semplici (anche da ``src/python/tests/conftest.py`` e con ``yield``),
 ``pytest.mark.parametrize``, ``pytest.mark.skip``/``skipif``, ``pytest.raises``,
 ``pytest.approx``, ``pytest.skip`` e ``pytest.fail``.
 
-Non sostituisce pytest: appena possibile usate ``pip install -r requirements-dev.txt``.
+Non sostituisce pytest: appena possibile usate ``pip install -r src/python/requirements-dev.txt``.
 
 Uso:
-    python scripts/mini_pytest.py [-q] [-k TESTO] [percorsi...]   (default: tests/)
+    python scripts/mini_pytest.py [-q] [-k TESTO] [percorsi...]   (default: src/python/tests/)
 """
 
 from __future__ import annotations
@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parent.parent
+PROJECT = ROOT / "src" / "python"
 
 
 class SkipTest(Exception):
@@ -175,7 +176,7 @@ def _approx_factory(expected: Any, rel: float | None = None, abs: float | None =
 
 def _load_module(path: Path) -> types.ModuleType:
     try:
-        parts = path.resolve().relative_to(ROOT).with_suffix("").parts
+        parts = path.resolve().relative_to(PROJECT).with_suffix("").parts
     except ValueError:
         parts = path.with_suffix("").parts[-2:]
     name = "mini_" + "_".join(parts)
@@ -216,8 +217,10 @@ def _expand(func: Callable[..., Any]) -> list[tuple[str, dict[str, Any]]]:
 
 def _collect_files(paths: list[str]) -> list[Path]:
     files: list[Path] = []
-    for p in paths or ["tests"]:
+    for p in paths or [str(PROJECT / "tests")]:
         path = (Path.cwd() / p).resolve() if not Path(p).is_absolute() else Path(p)
+        if not path.exists() and (PROJECT / p).exists():
+            path = (PROJECT / p).resolve()
         if path.is_dir():
             files.extend(sorted(path.rglob("test_*.py")))
         elif path.is_file():
@@ -280,11 +283,11 @@ def main(argv: list[str] | None = None) -> int:
             paths.append(arg.split("::")[0])
         i += 1
 
-    sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(PROJECT))
     install_shim()
 
     base_fixtures: dict[str, Callable[..., Any]] = {}
-    conftest = ROOT / "tests" / "conftest.py"
+    conftest = PROJECT / "tests" / "conftest.py"
     if conftest.exists():
         base_fixtures.update(_fixtures_of(_load_module(conftest)))
 

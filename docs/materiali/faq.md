@@ -30,7 +30,7 @@ Non trovate la risposta? Aprite un'issue con il modello **Domanda** o **Problema
 
 - Se la policy enterprise **"MCP servers in Copilot"** è disattivata, **nessun** server MCP funziona, nemmeno quello locale del Lab 2.
 - Anche un server non presente nell'allowlist (`allowedMcpServers`) o presente nella denylist (`deniedMcpServers` in `managed-settings.json`) non parte.
-- Cosa fare durante il workshop: seguite il [Lab 2](../labs/02-mcp.md) in demo sullo schermo del facilitatore. Il passo C si può fare lo stesso, perché i test `python -m pytest tests/test_mcp_server.py -q` girano **senza** Copilot.
+- Cosa fare durante il workshop: seguite il [Lab 2](../labs/02-mcp.md) in demo sullo schermo del facilitatore. Il passo C si può fare lo stesso, perché i test `python -m pytest src/python/tests/test_mcp_server.py -q` girano **senza** Copilot.
 - Dopo il workshop chiedete all'amministratore di abilitare la policy e, se serve, di aggiungere `sparkle-network` e il GitHub MCP server all'allowlist.
 
 ### Lavoro da una macchina ponte (jump host)
@@ -39,7 +39,7 @@ Alcuni sviluppatori raggiungono GHE.com solo da una **macchina ponte**. Avete du
 
 1. **Lavorare dalla macchina ponte**, la soluzione più semplice. Fate lì tutto il [setup](../labs/00-setup.md) e controllate che ci siano:
    - VS Code con l'estensione GitHub Copilot Chat;
-   - Python ≥ 3.11 e git;
+   - git e gli strumenti del [linguaggio scelto](prerequisiti.md);
    - la possibilità di avviare processi locali (`python`), necessaria per il server MCP del Lab 2;
    - se possibile, l'accesso a PyPI o a un mirror interno; altrimenti leggete [la voce su pip](#pip-install-bloccato--niente-pytest).
 2. **Usare il devcontainer** ([.devcontainer/devcontainer.json](../../.devcontainer/devcontainer.json)):
@@ -53,22 +53,22 @@ Verificate **prima del workshop** quale delle due funziona per voi. Se nessuna f
 - `python --version` deve mostrare **3.11 o superiore**. Su Linux/macOS provate `python3`; su Windows `py -3`.
 - `./scripts/check.sh` (oppure `.\scripts\check.ps1`) cerca automaticamente `python3`, `python` (e su Windows `py -3`) e controlla la versione.
 - Se Python non è installabile sul vostro PC, usate la macchina ponte o il devcontainer ([voce precedente](#lavoro-da-una-macchina-ponte-jump-host)).
-- Su Windows, se `.\scripts\check.ps1` è bloccato dalla execution policy, eseguite direttamente `python -m pytest -q`.
+- Su Windows, se `.\scripts\check.ps1` è bloccato dalla execution policy, eseguite direttamente `python -m pytest -q` dalla cartella `src/python`.
 - Documentazione Python: <https://docs.python.org/3/>.
 
 ### `pip install` bloccato / niente pytest
 
 - Usate il mirror PyPI interno, se c'è.
-- Senza pytest, `./scripts/check.sh` e `.\scripts\check.ps1` usano [scripts/mini_pytest.py](../../scripts/mini_pytest.py). È un runner **di riserva**, scritto solo con la standard library, che supporta il sottoinsieme di pytest usato nei lab: funzioni `test_*`, fixture semplici, `pytest.mark.parametrize`, `pytest.raises` e `pytest.approx`.
-- Il runner di riserva non sostituisce pytest: appena possibile installate `requirements-dev.txt`.
+- Senza pytest, `./scripts/check.sh` e `.\scripts\check.ps1` usano [scripts/mini_pytest.py](../../scripts/mini_pytest.py) per i test in `src/python/tests`. È un runner **di riserva**, scritto solo con la standard library, che supporta il sottoinsieme di pytest usato nei lab: funzioni `test_*`, fixture semplici, `pytest.mark.parametrize`, `pytest.raises` e `pytest.approx`.
+- Il runner di riserva non sostituisce pytest: appena possibile installate `src/python/requirements-dev.txt`.
 
 ### I test falliscono: è un errore?
 
 Dipende da **quali** test:
 
-- **I test già presenti** (`tests/test_smoke.py`, `tests/test_mcp_server.py`) devono **sempre** passare su un repository appena creato. Se falliscono, controllate la versione di Python e aprite un'issue **Problema in un lab**.
+- **Gli smoke test del progetto scelto e i test del server MCP** devono passare su un repository appena creato. Se falliscono, verificate l'SDK e le dipendenze indicati nel [Setup](../labs/00-setup.md).
 - **Nel Lab 4** i test che **scrivete voi** possono **fallire di proposito**: servono a trovare comportamenti che non rispettano le regole di business. Non correggete i test per farli passare: capite se sbaglia il test o il codice ([Lab 4, passo D](../labs/04-test.md#passo-d--investigare-i-fallimenti-5)).
-- **Nel Lab 06** la modifica "sbagliata" a `pricing.py` può far fallire alcuni test. È previsto: ripristinate il file alla fine ([Lab 06, passo F](../labs/06-code-review-locale.md#passo-f--pulizia-1)).
+- **Nel Lab 06** la modifica al file di pricing può far fallire alcuni test. È previsto: ripristinate il file alla fine ([Lab 06, passo F](../labs/06-code-review-locale.md#passo-f--pulizia-1)).
 - **In CI** il workflow esegue di default solo i test già presenti, quindi resta verde anche con i vostri test del Lab 4. Per eseguire tutti i test, avviatelo a mano con l'opzione *tutti i test*.
 
 ### Altre domande

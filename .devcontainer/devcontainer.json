@@ -5,19 +5,25 @@
 //  - Dev Containers in VS Code (in locale): https://code.visualstudio.com/docs/devcontainers/containers
 // Login a GHE.com nel container: vedi docs/labs/00-setup.md, punto 2.
 {
-  "name": "Copilot Intermediate Workshop (Python 3.12)",
+  "name": "Copilot Intermediate Workshop",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": { "version": "17", "installMaven": "true" },
+    "ghcr.io/devcontainers/features/dotnet:2": { "version": "10.0" }
+  },
   "customizations": {
     "vscode": {
       "extensions": [
         "ms-python.python",
+        "ms-dotnettools.csdevkit",
+        "vscjava.vscode-java-pack",
         "GitHub.copilot-chat"
       ],
       "settings": {
         "python.testing.pytestEnabled": true,
-        "python.testing.pytestArgs": ["tests"]
+        "python.testing.pytestArgs": ["src/python/tests"]
       }
     }
   },
-  "postCreateCommand": "pip install -r requirements-dev.txt"
+  "postCreateCommand": "pip install -r src/python/requirements-dev.txt"
 }

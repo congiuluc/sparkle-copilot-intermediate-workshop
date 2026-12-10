@@ -73,13 +73,13 @@ Campi di un server in `.mcp.json`: `type` (`stdio` | `http`), `command` / `args`
 3. In Chat, modalità **Agent**:
 
    ```text
-   Usando il GitHub MCP server, elenca le issue aperte del repository OWNER/REPO.
+   Usando il GitHub MCP server, elenca le issue aperte del repository congiuluc/sparkle-copilot-intermediate-workshop (o della vostra copia).
    ```
 
 4. Create un'issue di prova, che userete nel Lab 4 per i bug trovati:
 
    ```text
-   Crea nel repository OWNER/REPO un'issue "Lab 4 – bug trovati dai test"
+   Crea nel repository congiuluc/sparkle-copilot-intermediate-workshop (o nella vostra copia) un'issue "Lab 4 – bug trovati dai test"
    con etichetta "bug" (se esiste) e corpo "Da completare durante il Lab 4".
    ```
 
@@ -91,7 +91,7 @@ Campi di un server in `.mcp.json`: `type` (`stdio` | `http`), `command` / `args`
 
 `GitHub.com ✅ · GHE.com: non documentato – verificare (dipende dalla policy MCP)` – [MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
 
-Il repository contiene già [tools/network_mcp_server.py](../../tools/network_mcp_server.py), un server MCP **minimale** scritto con la sola standard library.
+Il repository contiene già [src/python/tools/network_mcp_server.py](../../src/python/tools/network_mcp_server.py), un server MCP **minimale** scritto con la sola standard library.
 Parla **JSON-RPC 2.0 su stdio**, con un messaggio JSON per riga, e gestisce `initialize`, `notifications/initialized`, `tools/list` e `tools/call`.
 Tool esposti:
 
@@ -101,7 +101,7 @@ Tool esposti:
 | `get_route` | `a_end`, `z_end` | prezzo EUR/Gbps/mese e latenza |
 | `quote_price` | `a_end`, `z_end`, `bandwidth_gbps`, `term_months` | canone mensile e valore contratto calcolati dal `PricingService` |
 
-1. **Capire il codice** (Ask): `Spiega tools/network_mcp_server.py: come gestisce i messaggi e perché i log vanno su stderr?`
+1. **Capire il codice** (Ask): `Spiega src/python/tools/network_mcp_server.py: come gestisce i messaggi e perché i log vanno su stderr?`
 2. **Provarlo a mano** dal terminale (Linux/macOS; su Windows usate i test del passo 3):
 
    ```bash
@@ -109,10 +109,10 @@ Tool esposti:
     '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}' \
     '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
     '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
-    | python tools/network_mcp_server.py
+    | python src/python/tools/network_mcp_server.py
    ```
 
-3. **Test automatici:** `python -m pytest tests/test_mcp_server.py -q`
+3. **Test automatici del server condiviso:** `python scripts/mini_pytest.py src/python/tests/test_mcp_server.py` (oppure `python -m pytest src/python/tests/test_mcp_server.py -q` se avete installato pytest).
 4. **Configurarlo** in `.mcp.json`, aggiungendo la voce accanto a `github`:
 
    ```json
@@ -122,7 +122,7 @@ Tool esposti:
        "sparkle-network": {
          "type": "stdio",
          "command": "python",
-         "args": ["tools/network_mcp_server.py"],
+         "args": ["src/python/tools/network_mcp_server.py"],
          "tools": ["*"]
        }
      }
@@ -138,7 +138,30 @@ Tool esposti:
 
    Verificate che Copilot invochi `quote_price` (e magari `list_pops` per ricavare i codici `PMO` e `MRS`).
    **Annotate il canone restituito**: lo ricontrolleremo nel Lab 4.
-6. **Estensione (se avanza tempo):** chiedete all'agent di aggiungere un tool `list_routes_from`, con tutte le rotte da un PoP, **e** il relativo test in `tests/test_mcp_server.py`.
+6. **Estensione (se avanza tempo):** chiedete all'agent di aggiungere un tool `list_routes_from`, con tutte le rotte da un PoP, **e** il relativo test in `src/python/tests/test_mcp_server.py`.
+
+**Confrontate il preventivo MCP con l'app del vostro percorso.** Il server usa sempre il pricing Python; le tre app leggono gli stessi prezzi da `data/network.json`.
+
+=== "Python"
+
+    ```bash
+    cd src/python
+    python -m capacity_orders quote PMO MRS --gbps 10 --term 36
+    ```
+
+=== "C#"
+
+    ```bash
+    dotnet run --project src/csharp/CapacityOrders -- quote PMO MRS 10 36
+    ```
+
+=== "Java"
+
+    ```bash
+    mvn -f src/java/pom.xml -q compile exec:java "-Dexec.args=quote PMO MRS 10 36"
+    ```
+
+Conservate entrambi i risultati per il Lab 4: una modifica in Java o C# non cambia il server MCP Python.
 
 ---
 
@@ -160,7 +183,7 @@ Tool esposti:
 
 - [ ] `.mcp.json` contiene `github` (http) e `sparkle-network` (stdio).
 - [ ] Il GitHub MCP server elenca le issue della vostra copia del repository su GHE.com.
-- [ ] `python -m pytest tests/test_mcp_server.py -q` passa.
+- [ ] I test del server MCP passano e avete confrontato il preventivo con quello del progetto scelto.
 - [ ] Copilot risponde alla domanda sul circuito Palermo–Marseille usando `quote_price`.
 
 ---

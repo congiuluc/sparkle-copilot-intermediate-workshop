@@ -31,3 +31,8 @@ Thumbs.db
 
 # Sito MkDocs (build locale)
 site/
+
+# Compiled lab projects
+src/java/target/
+src/csharp/**/bin/
+src/csharp/**/obj/

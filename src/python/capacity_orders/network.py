@@ -3,7 +3,7 @@ from pathlib import Path
 
 from .models import Customer, PoP
 
-DEFAULT_DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "network.json"
+DEFAULT_DATA_FILE = Path(__file__).resolve().parents[3] / "data" / "network.json"
 
 
 class Network:

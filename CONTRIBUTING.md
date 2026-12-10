@@ -21,11 +21,13 @@ Grazie per aiutarci a migliorare il materiale del workshop **GitHub Copilot Inte
    - indicate la disponibilità su **GitHub.com** e **GHE.com** (data residency), oppure scrivete "non documentato";
    - mettete il link alla documentazione ufficiale (docs.github.com, code.visualstudio.com, learn.microsoft.com).
    Non aggiungete fatti che non trovate nelle [fonti verificate](docs/materiali/fonti-verificate.md) senza aggiornare anche quelle.
-4. Usate i segnaposto `SUBDOMAIN` e `OWNER/REPO`, mai valori reali.
+4. Per i link al repository usate quello corrente (`congiuluc/sparkle-copilot-intermediate-workshop`). Per la vostra enterprise usate il segnaposto `SUBDOMAIN`, e `OWNER/REPO` solo per la copia dei partecipanti su GHE.com: mai valori reali.
 5. Eseguite le verifiche:
 
    ```bash
-   ./scripts/check.sh              # Python >= 3.11 e test
+   ./scripts/check.sh              # Python >= 3.11 e test di src/python
+   dotnet test src/csharp/Tests
+   mvn -f src/java/pom.xml test
    python scripts/check_links.py   # link relativi nei Markdown
    ```
 
@@ -33,7 +35,7 @@ Grazie per aiutarci a migliorare il materiale del workshop **GitHub Copilot Inte
 
 ## Cosa NON modificare
 
-Il codice in `capacity_orders/` contiene **volutamente** lacune e comportamenti scorretti che i partecipanti devono scoprire nei lab (documentazione mancante, convenzioni incoerenti, regole di business non rispettate).
+Il codice in `src/python/capacity_orders/`, `src/csharp/` e `src/java/` contiene **volutamente** lacune e comportamenti scorretti che i partecipanti devono scoprire nei lab (documentazione mancante, convenzioni incoerenti, regole di business non rispettate).
 **Non correggeteli** nel branch principale di questo repository e non aggiungete test che li rivelano: rovinereste gli esercizi.
 Se pensate di aver trovato un difetto **non** previsto, segnalatelo con un'issue senza pubblicare la correzione.
 

@@ -2,13 +2,14 @@
 # Build locale:  pip install -r requirements-docs.txt && mkdocs serve
 # Pubblicazione: .github/workflows/pages.yml
 #
-# SITE_URL e REPO_URL vengono impostati dal workflow (funziona anche su GHE.com).
+# SITE_URL, REPO_URL e REPO_NAME vengono impostati dal workflow con il repository corrente (funziona anche su GHE.com);
+# in locale valgono i valori predefiniti qui sotto.
 site_name: GitHub Copilot Intermediate
 site_description: Workshop GitHub Copilot Intermediate – prerequisiti, laboratori e materiali
 site_author: Luca Congiu (Microsoft)
 site_url: !ENV [SITE_URL, ""]
-repo_url: !ENV [REPO_URL, "https://github.com/OWNER/REPO"]
-repo_name: !ENV [REPO_NAME, "OWNER/REPO"]
+repo_url: !ENV [REPO_URL, "https://github.com/congiuluc/sparkle-copilot-intermediate-workshop"]
+repo_name: !ENV [REPO_NAME, "congiuluc/sparkle-copilot-intermediate-workshop"]
 edit_uri: edit/main/docs/
 copyright: Copyright &copy; 2026 Workshop GitHub Copilot Intermediate contributors · MIT
 
@@ -60,6 +61,7 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
+    - content.tabs.link
     - content.action.edit
     - content.tooltips
     - toc.follow

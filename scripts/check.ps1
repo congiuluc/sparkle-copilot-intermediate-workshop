@@ -1,11 +1,11 @@
 ﻿<#
 .SYNOPSIS
-  Verifica che sia disponibile Python >= 3.11 ed esegue i test del repository.
+  Verifica che sia disponibile Python >= 3.11 ed esegue i test Python (src\python\tests).
 
 .DESCRIPTION
   Cerca Python in .venv, python, python3 e "py -3".
   Se pytest non è installato usa il runner di riserva scripts\mini_pytest.py.
-  Tutti gli argomenti vengono passati a pytest (default: -q).
+  Tutti gli argomenti vengono passati a pytest (default: -q); i percorsi sono relativi a src\python.
 
 .EXAMPLE
   .\scripts\check.ps1
@@ -17,7 +17,8 @@ $ErrorActionPreference = 'Stop'
 
 $PytestArgs = @($args)
 $Root = Split-Path -Parent $PSScriptRoot
-Set-Location $Root
+$Project = Join-Path (Join-Path $Root 'src') 'python'
+Set-Location $Project
 
 function Invoke-Python {
     param(
@@ -46,6 +47,8 @@ function Invoke-Python {
 $candidates = @(
     @{ Exe = (Join-Path $Root '.venv\Scripts\python.exe'); Args = @() },
     @{ Exe = (Join-Path $Root '.venv/bin/python'); Args = @() },
+    @{ Exe = (Join-Path $Project '.venv\Scripts\python.exe'); Args = @() },
+    @{ Exe = (Join-Path $Project '.venv/bin/python'); Args = @() },
     @{ Exe = 'python'; Args = @() },
     @{ Exe = 'python3'; Args = @() },
     @{ Exe = 'py'; Args = @('-3') }
@@ -81,7 +84,7 @@ if ($hasPytest) {
     $result = Invoke-Python -Py $py -Arguments (@('-m', 'pytest') + $testArgs)
 }
 else {
-    Write-Host 'ATTENZIONE: pytest non è installato (pip install -r requirements-dev.txt).' -ForegroundColor Yellow
+    Write-Host 'ATTENZIONE: pytest non è installato (pip install -r src/python/requirements-dev.txt).' -ForegroundColor Yellow
     Write-Host 'Uso il runner di riserva scripts\mini_pytest.py (solo standard library).' -ForegroundColor Yellow
     $runner = Join-Path (Join-Path $Root 'scripts') 'mini_pytest.py'
     $result = Invoke-Python -Py $py -Arguments (@($runner) + $PytestArgs)

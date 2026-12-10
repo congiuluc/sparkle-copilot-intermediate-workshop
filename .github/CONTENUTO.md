@@ -6,7 +6,7 @@ In questo repository la cartella `.github/` contiene **solo** automazione e temp
 
 | File | A cosa serve | GitHub.com | GHE.com |
 |---|---|---|---|
-| [workflows/ci.yml](workflows/ci.yml) | CI: test con Python 3.11 e 3.12 e controllo dei link nei Markdown. Di default esegue solo i test già presenti | ✓ | non documentato nelle fonti del workshop (runner da verificare con l'admin) |
+| [workflows/ci.yml](workflows/ci.yml) | CI: test Python, C# e Java e controllo dei link nei Markdown. Di default esegue solo i test già presenti | ✓ | non documentato nelle fonti del workshop (runner da verificare con l'admin) |
 | [workflows/pages.yml](workflows/pages.yml) | Sito GitHub Pages: build di `docs/` con MkDocs Material e pubblicazione a ogni push su `main` | ✓ | non documentato nelle fonti del workshop (Pages da verificare con l'admin) |
 | [ISSUE_TEMPLATE/](ISSUE_TEMPLATE/) | Modelli di issue: **Domanda** e **Problema in un lab** | ✓ | non documentato nelle fonti del workshop |
 | [PULL_REQUEST_TEMPLATE.md](PULL_REQUEST_TEMPLATE.md) | Checklist delle PR: test, istruzioni Copilot, review di Copilot | ✓ | non documentato nelle fonti del workshop |
@@ -19,7 +19,7 @@ Le **personalizzazioni di Copilot non sono incluse di proposito**: le scriverete
 | File / cartella | Cosa contiene | Lab | GitHub.com | GHE.com | Fonte |
 |---|---|---|---|---|---|
 | `.github/copilot-instructions.md` | Istruzioni valide per tutto il repository | [Lab 1 – passo B](../docs/labs/01-personalizzazione.md) | ✓ | ✓ GA | [support matrix](https://docs.github.com/en/copilot/reference/custom-instructions-support) |
-| `.github/instructions/tests.instructions.md` | Istruzioni per percorso (`applyTo: 'tests/**/*.py'`) | [Lab 1 – passo C](../docs/labs/01-personalizzazione.md) | ✓ (su GitHub.com solo cloud agent e code review) | ✓ GA | [support matrix](https://docs.github.com/en/copilot/reference/custom-instructions-support) |
+| `.github/instructions/tests.instructions.md` | Istruzioni per i file di test del linguaggio scelto (`applyTo`) | [Lab 1 – passo C](../docs/labs/01-personalizzazione.md) | ✓ (su GitHub.com solo cloud agent e code review) | ✓ GA | [support matrix](https://docs.github.com/en/copilot/reference/custom-instructions-support) |
 | `AGENTS.md` (facoltativo) | Istruzioni per agent, alternativa per team con più strumenti | [Lab 1 – passo D](../docs/labs/01-personalizzazione.md) | ✓ | ✓ GA | [support matrix](https://docs.github.com/en/copilot/reference/custom-instructions-support) |
 | `.github/agents/revisore-pricing.agent.md` | Custom agent read-only | [Lab 1 – passo E](../docs/labs/01-personalizzazione.md) | ✓ | non documentato | [GitHub](https://docs.github.com/en/copilot/reference/custom-agents-configuration) · [VS Code](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference) |
 | `.github/skills/test-changes/` | Skill che esegue i test pertinenti | [Lab 1 – passo F](../docs/labs/01-personalizzazione.md) | ✓ | non documentato | [VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) |

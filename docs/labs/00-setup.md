@@ -11,7 +11,7 @@ Regola generale: con data residency su GHE.com funzionano tutte le funzionalità
 Copilot **non** è disponibile su GitHub Enterprise Server
 ([annuncio](https://github.blog/changelog/2026-04-13-copilot-data-residency-in-us-eu-and-fedramp-compliance-now-available/)).
 
-Segnaposto usati nel materiale: `SUBDOMAIN` = sottodominio della vostra enterprise su GHE.com; `OWNER/REPO` = organizzazione e nome della **vostra copia** del repository.
+Il repository del workshop è [`congiuluc/sparkle-copilot-intermediate-workshop`](https://github.com/congiuluc/sparkle-copilot-intermediate-workshop). Segnaposto usati nel materiale: `SUBDOMAIN` = sottodominio della vostra enterprise su GHE.com; `OWNER/REPO` = organizzazione e nome della **vostra copia** del repository su GHE.com.
 
 ---
 
@@ -21,7 +21,7 @@ Segnaposto usati nel materiale: `SUBDOMAIN` = sottodominio della vostra enterpri
 |---|---|---|---|
 | 1 | **VS Code** ultima versione (harness Copilot predefinito da 1.143) | `Help > About` | [VS Code – Agents overview](https://code.visualstudio.com/docs/agents/overview) |
 | 2 | Estensione **GitHub Copilot Chat** installata e aggiornata | Vista Extensions | [VS Code – Copilot](https://code.visualstudio.com/docs/agents/overview) |
-| 3 | **Python 3.11+** | `python --version` | <https://docs.python.org/3/> |
+| 3 | **Python 3.11+** per il server MCP condiviso; per l'app installate l'SDK del [percorso scelto](../materiali/prerequisiti.md) | `python --version` | <https://docs.python.org/3/> |
 | 4 | **git** | `git --version` | <https://git-scm.com/doc> |
 | 5 | Accesso a **GHE.com** (`https://SUBDOMAIN.ghe.com`) dal PC che userete | aprire l'URL nel browser | [Autenticarsi a GHE.com](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-in-your-ide/set-up-copilot/authenticate-to-ghecom) |
 | 6 | **Licenza Copilot** assegnata (Business o Enterprise) | dopo il login, l'icona Copilot in VS Code non segnala errori di licenza; in caso di dubbi chiedere all'amministratore | [Billing](https://docs.github.com/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing) |
@@ -66,19 +66,44 @@ Altri client (stessa fonte):
 2. Clonate e verificate:
 
 ```bash
-git clone https://SUBDOMAIN.ghe.com/OWNER/REPO.git
-cd REPO
-python -m venv .venv
-# Windows: .venv\Scripts\activate   ·   Linux/macOS: source .venv/bin/activate
-pip install -r requirements-dev.txt
-./scripts/check.sh            # Windows: .\scripts\check.ps1  (oppure: python -m pytest -q)
-python -m capacity_orders quote PMO MRS --gbps 5 --term 12
+git clone https://github.com/congiuluc/sparkle-copilot-intermediate-workshop.git
+cd sparkle-copilot-intermediate-workshop
 ```
 
-Risultato atteso: lo script conferma Python ≥ 3.11, **tutti i test passano** e il preventivo stampa canone mensile e valore del contratto.
+Se lavorate sulla vostra copia su GHE.com, clonate invece `https://SUBDOMAIN.ghe.com/OWNER/REPO.git`.
 
-3. Aprite la cartella in VS Code, aprite la vista Chat e inviate un prompt di prova:
-   `Descrivi in 3 righe cosa fa questo repository`.
+Il codice di ogni linguaggio sta nella sua cartella in `src/` (`src/python`, `src/csharp`, `src/java`). Scegliete il linguaggio dell'app: il sito mantiene la scelta anche cambiando pagina.
+
+=== "Python"
+
+    ```bash
+    python -m venv .venv
+    # Windows: .venv\Scripts\activate   ·   Linux/macOS: source .venv/bin/activate
+    python -m pip install -r src/python/requirements-dev.txt
+    cd src/python
+    python -m pytest -q
+    python -m capacity_orders quote PMO MRS --gbps 5 --term 12
+    ```
+
+=== "C#"
+
+    ```bash
+    dotnet --list-sdks
+    dotnet test src/csharp/Tests
+    dotnet run --project src/csharp/CapacityOrders -- quote PMO MRS 5 12
+    ```
+
+=== "Java"
+
+    ```bash
+    mvn -version
+    mvn -f src/java/pom.xml test
+    mvn -f src/java/pom.xml -q compile exec:java "-Dexec.args=quote PMO MRS 5 12"
+    ```
+
+Risultato atteso per tutti i percorsi: **test verdi**, canone di **600 EUR/mese**, totale di **7.200 EUR** per 12 mesi.
+
+Aprite la radice del repository in VS Code (non la sottocartella del linguaggio). Nella vista Chat indicate il linguaggio scelto e chiedete: `Descrivi in 3 righe cosa fa questo progetto`.
 
 ---
 
@@ -98,7 +123,7 @@ Altri problemi: [FAQ](../materiali/faq.md).
 
 ### Piano B – devcontainer e GitHub Codespaces
 
-Il repository include [.devcontainer/devcontainer.json](../../.devcontainer/devcontainer.json): Python 3.12, estensioni Python e GitHub Copilot Chat, installazione automatica di `requirements-dev.txt`.
+Il [devcontainer](../../.devcontainer/devcontainer.json) include Python 3.12, .NET 10, JDK 17 e Maven. Eseguite solo i comandi della scheda scelta.
 
 - **GitHub Codespaces**, solo se abilitato sulla vostra enterprise GHE.com:
   `GitHub.com ✅ · GHE.com: non documentato – verificare` con l'amministratore ([Codespaces docs](https://docs.github.com/en/codespaces)).

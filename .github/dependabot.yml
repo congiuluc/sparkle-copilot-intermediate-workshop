@@ -3,7 +3,9 @@
 version: 2
 updates:
   - package-ecosystem: "pip"
-    directory: "/"
+    directories:
+      - "/"
+      - "/src/python"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5

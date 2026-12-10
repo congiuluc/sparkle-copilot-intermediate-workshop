@@ -1,12 +1,24 @@
 # Lab 1 – Personalizzare GitHub Copilot (40')
 
-⏱️ 15:35 – 16:15 · Modalità: VS Code, vista Chat (Ask / Plan / Agent) · Repository: la vostra copia (`OWNER/REPO`) con l'app `sparkle-capacity-orders`
+⏱️ 15:35 – 16:15 · Modalità: VS Code, vista Chat (Ask / Plan / Agent) · Repository: [`congiuluc/sparkle-copilot-intermediate-workshop`](https://github.com/congiuluc/sparkle-copilot-intermediate-workshop) (o la vostra copia) con l'app `sparkle-capacity-orders`
 
 `GitHub.com ✅ · GHE.com ✅ (GA)` per le custom instructions in VS Code. Lo stato GA/preview di custom agent e skill **non è documentato**: verificatelo sulle pagine VS Code collegate.
 Regola: con data residency su GHE.com funzionano tutte le funzionalità GA ([fonte](https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/github-copilot-with-data-residency)).
 
 **Obiettivo:** vedere come istruzioni, custom agent e skill cambiano in modo visibile il codice generato da Copilot.
-Il repository ha convenzioni volutamente incoerenti: `float` e `Decimal` mescolati per gli importi, type hint solo in parte, messaggi d'errore in inglese.
+Indicate a Copilot il percorso scelto all'inizio di ogni nuova chat: non deve modificare gli altri due progetti.
+
+=== "Python"
+
+    Aprite [`src/python/capacity_orders/pricing.py`](../../src/python/capacity_orders/pricing.py). Per il passo B: importi `decimal.Decimal` con `ROUND_HALF_UP`, type hint anche sui ritorni, messaggi in inglese, test con `python -m pytest -q` (da `src/python`).
+
+=== "C#"
+
+    Aprite [`src/csharp/CapacityOrders/PricingService.cs`](../../src/csharp/CapacityOrders/PricingService.cs). Per il passo B: importi `decimal` con `MidpointRounding.AwayFromZero`, riferimenti nullable espliciti, messaggi in inglese, test xUnit con `dotnet test src/csharp/Tests`.
+
+=== "Java"
+
+    Aprite [`src/java/src/main/java/workshop/PricingService.java`](../../src/java/src/main/java/workshop/PricingService.java). Per il passo B: importi `BigDecimal` con `RoundingMode.HALF_UP`, firme pubbliche con tipi espliciti (niente collezioni raw), messaggi in inglese, test JUnit con `mvn -f src/java/pom.xml test`.
 
 ## Mappa dei file di personalizzazione
 
@@ -36,8 +48,8 @@ Termini nuovi? Vedi il [glossario](../materiali/glossario.md).
    al rinnovo si applica uno sconto aggiuntivo del 5% sul canone mensile. Gestisci il caso di durata non valida.
    ```
 
-3. **Osservate e annotate**, senza giudicare: il tipo usato per gli importi (`float` o `Decimal`?), la presenza dei type hint, la lingua dei messaggi d'errore ed eventuali test aggiunti.
-4. Annullate le modifiche (`git restore .` oppure i comandi di annullamento della Chat) per ripartire puliti.
+3. **Osservate e annotate**, senza giudicare: il tipo e l'arrotondamento usati per gli importi, le firme, la lingua dei messaggi d'errore ed eventuali test aggiunti.
+4. Annullate solo le modifiche appena generate con i comandi di annullamento della Chat per ripartire puliti.
 
 ---
 
@@ -48,12 +60,9 @@ Termini nuovi? Vedi il [glossario](../materiali/glossario.md).
 1. Fatevi aiutare da Copilot a scrivere una bozza (modalità **Agent**):
 
    ```text
-   Analizza il repository e crea .github/copilot-instructions.md con: breve contesto del dominio,
-   comandi di build e test, e queste convenzioni obbligatorie:
-   - importi monetari sempre decimal.Decimal (mai float), arrotondati a 2 decimali con ROUND_HALF_UP;
-   - type hint su tutte le funzioni e i metodi, incluso il tipo di ritorno;
-   - messaggi di errore in italiano, identificatori in inglese;
-   - test con pytest, eseguiti con `python -m pytest -q`.
+   Analizza il progetto selezionato e crea .github/copilot-instructions.md con: breve contesto del dominio,
+   comandi di build e test, e queste quattro convenzioni da applicare solo a questo progetto:
+   <incolla dalla scheda le regole su importi a due decimali, tipi, messaggi e test>.
    Massimo 40 righe, frasi brevi e verificabili.
    ```
 
@@ -69,23 +78,41 @@ Termini nuovi? Vedi il [glossario](../materiali/glossario.md).
 
 `GitHub.com ✅ (solo cloud agent e code review) · GHE.com ✅ (GA)` – [Support matrix](https://docs.github.com/en/copilot/reference/custom-instructions-support) · [VS Code](https://code.visualstudio.com/docs/agent-customization/custom-instructions)
 
-Create `.github/instructions/tests.instructions.md`:
+Create `.github/instructions/tests.instructions.md` con il frontmatter e le regole della scheda:
 
-```markdown
----
-applyTo: 'tests/**/*.py'
----
-# Python tests
-* Se esiste `tests/conftest.py`, riusa le sue fixture invece di duplicare il setup.
-* Nomina i test `test_<behavior>_<condition>`.
-* Usa `pytest.mark.parametrize` per i casi limite (soglie, valori di confine).
-* Dopo aver modificato un test esegui `python -m pytest <test-file>`.
-* Non cancellare né indebolire asserzioni, non saltare test e non cambiare i valori attesi solo per farli passare.
-```
+=== "Python"
+
+    ```markdown
+    ---
+    applyTo: 'src/python/tests/**/*.py'
+    ---
+    Reuse existing fixtures. Use pytest.mark.parametrize for boundary cases.
+    Run python -m pytest -q from src/python. Never weaken or skip assertions.
+    ```
+
+=== "C#"
+
+    ```markdown
+    ---
+    applyTo: 'src/csharp/Tests/**/*.cs'
+    ---
+    Use xUnit theories with InlineData for boundary cases.
+    Run dotnet test src/csharp/Tests. Never weaken or skip assertions.
+    ```
+
+=== "Java"
+
+    ```markdown
+    ---
+    applyTo: 'src/java/src/test/**/*.java'
+    ---
+    Use JUnit @ParameterizedTest with @CsvSource for boundary cases.
+    Run mvn -f src/java/pom.xml test. Never weaken or skip assertions.
+    ```
 
 Facoltativo: `excludeAgent: "code-review"` oppure `excludeAgent: "cloud-agent"` nel frontmatter esclude uno dei due agent.
 
-Prova: `Aggiungi un test per PricingService.term_discount con durata 24 mesi`. Il test segue le convenzioni?
+Prova: `Aggiungi un test per il canone di 5 Gbps tra PMO e MRS con durata 24 mesi`. Il test segue le convenzioni?
 
 ---
 
@@ -94,7 +121,7 @@ Prova: `Aggiungi un test per PricingService.term_discount con durata 24 mesi`. I
 `GitHub.com ✅ · GHE.com ✅ (GA)` – [Support matrix](https://docs.github.com/en/copilot/reference/custom-instructions-support)
 
 `AGENTS.md` può stare in qualunque cartella e vale il file **più vicino** al codice su cui si lavora. In alternativa è supportato **un solo** `CLAUDE.md` o `GEMINI.md` nella root.
-È utile se il team usa più strumenti di AI. Esempio: un `capacity_orders/AGENTS.md` con regole specifiche del package.
+È utile se il team usa più strumenti di AI. Esempio: un `AGENTS.md` in `src/python/`, `src/csharp/` o `src/java/` con regole specifiche del linguaggio.
 Non duplicate le stesse regole in più file: se sono in conflitto, il risultato è difficile da prevedere.
 
 ---
@@ -116,14 +143,14 @@ tools: ['read', 'search']
 ---
 Sei un revisore del codice di sparkle-capacity-orders. Non modificare file.
 Controlla in particolare:
-- uso di Decimal per gli importi e arrotondamenti;
+- tipo decimale e arrotondamenti previsti dalle istruzioni del progetto;
 - confini degli scaglioni di sconto (volume e durata);
-- transizioni di stato degli ordini rispetto a ALLOWED_TRANSITIONS in models.py;
+- transizioni di stato degli ordini rispetto alla tabella del progetto scelto;
 - test mancanti per i casi limite.
 Rispondi in italiano con una tabella: file, riga, problema, gravità, suggerimento.
 ```
 
-Selezionate **Revisore Pricing** dal selettore degli agent e chiedete: `Rivedi capacity_orders/pricing.py`.
+Selezionate **Revisore Pricing**, aprite il file di pricing indicato nella scheda e chiedete: `Rivedi questo file`.
 Verificate che l'agent **non** proponga modifiche ai file: ha solo `read` e `search`.
 Tenete da parte i risultati: serviranno nel Lab 4.
 
@@ -148,7 +175,7 @@ description: Run relevant project tests and report the results. Use when validat
 ---
 # Test changes
 1. Identify the tests that cover the changed code.
-1. Run them using the test commands documented in this repository (`python -m pytest -q`).
+1. Run them using the selected project's test command from the repository instructions.
 1. Report what passed, what failed, and any checks you couldn't run.
 ```
 
@@ -167,7 +194,7 @@ Ripetete il prompt del Passo A e confrontate:
 | Aspetto | Baseline (A) | Con personalizzazioni |
 |---|---|---|
 | Tipo per gli importi | | |
-| Type hint | | |
+| Firme e tipi | | |
 | Lingua dei messaggi d'errore | | |
 | Test aggiunti / convenzioni dei test | | |
 | Il file di istruzioni compare tra i riferimenti? | | |
@@ -175,10 +202,10 @@ Ripetete il prompt del Passo A e confrontate:
 ## ✅ Checklist di verifica
 
 - [ ] `.github/copilot-instructions.md` esiste, è breve e contiene le 4 regole.
-- [ ] `.github/instructions/tests.instructions.md` ha `applyTo: 'tests/**/*.py'`.
+- [ ] `.github/instructions/tests.instructions.md` ha il glob `applyTo` della scheda scelta.
 - [ ] L'agent **Revisore Pricing** compare nel selettore e non modifica file.
-- [ ] `/test-changes` esegue `python -m pytest` e riporta i risultati.
-- [ ] Dopo le istruzioni il codice generato usa `Decimal`, type hint e messaggi in italiano.
+- [ ] `/test-changes` esegue il comando del progetto e riporta i risultati.
+- [ ] Dopo le istruzioni gli importi, le firme e i messaggi seguono le convenzioni scelte.
 - [ ] Nessun prompt file nuovo: gli eventuali `.prompt.md` sono stati convertiti in skill.
 - [ ] Le personalizzazioni sono committate sulla vostra copia del repository su GHE.com: le userà anche il cloud agent nella demo finale.
 

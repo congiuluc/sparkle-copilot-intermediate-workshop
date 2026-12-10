@@ -10,12 +10,28 @@ hide:
 
 # Workshop GitHub Copilot Intermediate
 
-Personalizzate GitHub Copilot con istruzioni, custom agent e skill, collegatelo a server MCP, fategli scrivere documentazione e test e provate la code review su **`sparkle-capacity-orders`**, l'app Python per gli ordini di capacità internazionale di un carrier wholesale.
+Personalizzate GitHub Copilot con istruzioni, custom agent e skill, collegatelo a server MCP, fategli scrivere documentazione e test e provate la code review su **`sparkle-capacity-orders`**, l'app per gli ordini di capacità internazionale di un carrier wholesale.
 
 [:octicons-checklist-16: Prerequisiti](materiali/prerequisiti.md){ .md-button .md-button--primary }
 [:octicons-beaker-16: Vai ai lab](labs/README.md){ .md-button }
 
 </div>
+
+## Scegliete il linguaggio del workshop
+
+Selezionate una scheda: il sito ricorda la scelta in questo browser, anche passando al lab successivo o ricaricando la pagina. Potete cambiarla in qualsiasi lab.
+
+=== "Python"
+
+    Lavorerete in [`src/python/capacity_orders/`](../src/python/capacity_orders/) con Python 3.11+ e pytest.
+
+=== "C#"
+
+    Lavorerete in [`src/csharp/`](../src/csharp/) con .NET 10 e xUnit.
+
+=== "Java"
+
+    Lavorerete in [`src/java/`](../src/java/) con JDK 17+, Maven e JUnit.
 
 ## :material-rocket-launch: Prima di iniziare
 
@@ -25,7 +41,7 @@ Personalizzate GitHub Copilot con istruzioni, custom agent e skill, collegatelo 
 
     ---
 
-    10 minuti di setup da completare **entro mercoledì sera**: VS Code, Copilot Chat, Python 3.11+, git e accesso a GHE.com.
+    10 minuti di setup da completare **entro mercoledì sera**: VS Code, Copilot Chat, git, accesso a GHE.com e gli strumenti del percorso scelto.
 
     [:octicons-arrow-right-24: Prerequisiti](materiali/prerequisiti.md)
 
@@ -33,7 +49,7 @@ Personalizzate GitHub Copilot con istruzioni, custom agent e skill, collegatelo 
 
     ---
 
-    Checklist completa, login a GHE.com da VS Code, ambiente Python, test e piano B con devcontainer.
+    Checklist completa, login a GHE.com da VS Code, ambiente di sviluppo, test e piano B con devcontainer.
 
     [:octicons-arrow-right-24: Setup](labs/00-setup.md)
 
