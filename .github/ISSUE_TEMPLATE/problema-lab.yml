@@ -1,0 +1,69 @@
+name: Problema in un lab
+description: Segnalate un errore, un passo che non funziona o un link rotto in un laboratorio
+title: "[Lab] "
+labels: ["lab", "problema"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie per la segnalazione! Indicate il lab e il passo, cosa vi aspettavate e cosa è successo.
+        ℹ️ Nel Lab 4 alcuni test che scrivete **possono fallire di proposito**: vedi la [FAQ](../blob/main/docs/materiali/faq.md).
+        ⚠️ Non incollate token, password, URL interni riservati o dati dei clienti.
+  - type: dropdown
+    id: lab
+    attributes:
+      label: Lab
+      options:
+        - 00 – Setup
+        - 1 – Personalizzazione
+        - 2 – MCP
+        - 3 – Documentazione
+        - 4 – Test
+        - 05 – CLI, cloud agent, code review
+        - 06 – Code review locale
+        - Materiali (cheat sheet, FAQ, glossario, risorse)
+        - README / script / CI
+    validations:
+      required: true
+  - type: input
+    id: passo
+    attributes:
+      label: Passo
+      placeholder: "es. Passo C, punto 4"
+  - type: textarea
+    id: atteso
+    attributes:
+      label: Cosa vi aspettavate
+    validations:
+      required: true
+  - type: textarea
+    id: successo
+    attributes:
+      label: Cosa è successo
+      description: Messaggio d'errore, output dei comandi, screenshot (senza dati riservati).
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: piattaforma
+    attributes:
+      label: Piattaforma
+      options:
+        - GHE.com (data residency)
+        - GitHub.com
+        - Non so
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Sistema operativo, versione di VS Code, versione di Python, macchina ponte o devcontainer.
+      placeholder: "es. Windows 11, VS Code 1.146, Python 3.12, macchina ponte"
+  - type: checkboxes
+    id: verifiche
+    attributes:
+      label: Verifiche
+      options:
+        - label: Ho letto la FAQ (docs/materiali/faq.md)
+        - label: "Ho eseguito ./scripts/check.sh (o .\\scripts\\check.ps1)"

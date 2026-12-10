@@ -1,0 +1,43 @@
+name: Domanda
+description: Una domanda sul workshop, sui lab o su GitHub Copilot
+title: "[Domanda] "
+labels: ["domanda"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie per la domanda! Prima di aprire l'issue date un'occhiata alla [FAQ](../blob/main/docs/materiali/faq.md) e al [glossario](../blob/main/docs/materiali/glossario.md).
+        ⚠️ Non incollate token, password, URL interni riservati o dati dei clienti.
+  - type: dropdown
+    id: argomento
+    attributes:
+      label: Argomento
+      options:
+        - Setup / accesso a GHE.com
+        - Lab 1 – Personalizzazione
+        - Lab 2 – MCP
+        - Lab 3 – Documentazione
+        - Lab 4 – Test
+        - 05 – CLI, cloud agent, code review
+        - Lab 06 – Code review locale
+        - Modelli, AI credits, policy
+        - Altro
+    validations:
+      required: true
+  - type: textarea
+    id: domanda
+    attributes:
+      label: La vostra domanda
+      description: Descrivete cosa volete sapere e, se serve, il contesto.
+    validations:
+      required: true
+  - type: dropdown
+    id: piattaforma
+    attributes:
+      label: Piattaforma
+      options:
+        - GHE.com (data residency)
+        - GitHub.com
+        - Non so
+    validations:
+      required: false

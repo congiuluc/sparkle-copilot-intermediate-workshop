@@ -1,0 +1,23 @@
+// Devcontainer del workshop GitHub Copilot Intermediate.
+// Piano B se Python o VS Code non sono installabili (o se si lavora da una macchina ponte):
+//  - GitHub Codespaces: GitHub.com ✓ · GHE.com: disponibilità da confermare con l'amministratore
+//    (https://docs.github.com/en/codespaces)
+//  - Dev Containers in VS Code (in locale): https://code.visualstudio.com/docs/devcontainers/containers
+// Login a GHE.com nel container: vedi docs/labs/00-setup.md, punto 2.
+{
+  "name": "Copilot Intermediate Workshop (Python 3.12)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "GitHub.copilot-chat"
+      ],
+      "settings": {
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": ["tests"]
+      }
+    }
+  },
+  "postCreateCommand": "pip install -r requirements-dev.txt"
+}

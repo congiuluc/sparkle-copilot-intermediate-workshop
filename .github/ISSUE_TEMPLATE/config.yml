@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentazione GitHub Copilot
+    url: https://docs.github.com/en/copilot
+    about: Documentazione ufficiale di GitHub Copilot (docs.github.com).
+  - name: Copilot con data residency (GHE.com)
+    url: https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/github-copilot-with-data-residency
+    about: Cosa è disponibile su GHE.com con data residency.
+  - name: GitHub Copilot in VS Code
+    url: https://code.visualstudio.com/docs/agents/overview
+    about: Documentazione ufficiale di VS Code (code.visualstudio.com).

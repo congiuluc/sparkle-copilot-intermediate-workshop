@@ -1,0 +1,18 @@
+{
+  // Test con pytest dal Test Explorer di VS Code (Lab 4).
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests"]
+
+  // ---------------------------------------------------------------------------
+  // ESEMPIO – Login di GitHub Copilot su GHE.com (data residency). NON ATTIVO.
+  // Di norma queste impostazioni vanno nel settings.json UTENTE, non in quello del workspace.
+  // In alternativa, nella finestra di accesso di Copilot scegliete "Continue with GHE.com".
+  // Fonte: https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-in-your-ide/set-up-copilot/authenticate-to-ghecom
+  // Sostituite SUBDOMAIN con il sottodominio della vostra enterprise e togliete i commenti.
+  //
+  // "github-enterprise.uri": "https://SUBDOMAIN.ghe.com",
+  // "github.copilot.advanced": {
+  //   "authProvider": "github-enterprise"
+  // }
+  // ---------------------------------------------------------------------------
+}

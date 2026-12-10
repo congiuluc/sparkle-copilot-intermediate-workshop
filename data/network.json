@@ -1,0 +1,25 @@
+{
+  "currency": "EUR",
+  "pops": [
+    {"code": "PMO", "name": "Sicily Hub", "city": "Palermo", "country": "IT"},
+    {"code": "MIL", "name": "Milano Caldera", "city": "Milano", "country": "IT"},
+    {"code": "MRS", "name": "Marseille MRS2", "city": "Marseille", "country": "FR"},
+    {"code": "FRA", "name": "Frankfurt FR5", "city": "Frankfurt", "country": "DE"},
+    {"code": "NYC", "name": "New York 60 Hudson", "city": "New York", "country": "US"},
+    {"code": "ATH", "name": "Athens Lamda Hellix", "city": "Athens", "country": "GR"}
+  ],
+  "routes": [
+    {"a_end": "PMO", "z_end": "MIL", "price_per_gbps_month_eur": 95.0, "latency_ms": 14},
+    {"a_end": "PMO", "z_end": "MRS", "price_per_gbps_month_eur": 120.0, "latency_ms": 18},
+    {"a_end": "PMO", "z_end": "ATH", "price_per_gbps_month_eur": 110.0, "latency_ms": 16},
+    {"a_end": "MIL", "z_end": "FRA", "price_per_gbps_month_eur": 70.0, "latency_ms": 9},
+    {"a_end": "MRS", "z_end": "NYC", "price_per_gbps_month_eur": 310.0, "latency_ms": 78},
+    {"a_end": "PMO", "z_end": "NYC", "price_per_gbps_month_eur": 345.5, "latency_ms": 92},
+    {"a_end": "MIL", "z_end": "NYC", "price_per_gbps_month_eur": 330.0, "latency_ms": 85}
+  ],
+  "customers": [
+    {"id": "CUST-001", "name": "Mediterranean Telecom SpA", "country": "IT", "credit_limit_eur": 250000.0, "active": true},
+    {"id": "CUST-002", "name": "Atlantic Carrier Inc.", "country": "US", "credit_limit_eur": 50000.0, "active": true},
+    {"id": "CUST-003", "name": "Old Wholesale Ltd", "country": "GB", "credit_limit_eur": 10000.0, "active": false}
+  ]
+}

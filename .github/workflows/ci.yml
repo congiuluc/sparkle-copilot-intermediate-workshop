@@ -1,0 +1,83 @@
+# CI del repository del workshop GitHub Copilot Intermediate.
+#
+# NOTA: di default la CI esegue solo i test GIÀ PRESENTI nel repository
+# (tests/test_smoke.py e tests/test_mcp_server.py).
+# I test aggiunti dai partecipanti nel Lab 4 (es. tests/test_pricing.py, tests/test_orders.py)
+# possono fallire di proposito finché il difetto nel codice non viene corretto:
+# per eseguire TUTTI i test lanciate il workflow a mano (Run workflow) con "tutti_i_test" = true.
+#
+# Disponibilità di GitHub Actions su GHE.com: non documentata nelle fonti del workshop.
+# Verificate con l'amministratore quali runner sono disponibili (runs-on).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tutti_i_test:
+        description: "Esegui tutti i test in tests/, compresi quelli del Lab 4 (possono fallire di proposito)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run tests
+        env:
+          TUTTI_I_TEST: ${{ inputs.tutti_i_test }}
+        run: |
+          if [ "${TUTTI_I_TEST:-false}" = "true" ]; then
+            echo "Esecuzione di TUTTI i test in tests/"
+            python -m pytest -q
+          else
+            echo "Esecuzione dei soli test esistenti (default)"
+            python -m pytest -q tests/test_smoke.py tests/test_mcp_server.py
+          fi
+
+  docs:
+    name: Link relativi nei Markdown
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check relative links
+        run: python scripts/check_links.py

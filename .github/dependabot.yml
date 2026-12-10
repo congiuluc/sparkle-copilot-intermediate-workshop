@@ -1,0 +1,15 @@
+# Aggiornamenti settimanali delle dipendenze di sviluppo (pip) e delle GitHub Actions.
+# Disponibilità di Dependabot su GHE.com: non documentata nelle fonti del workshop, da verificare con l'amministratore.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
