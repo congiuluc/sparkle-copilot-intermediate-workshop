@@ -1,10 +1,10 @@
 # Workshop GitHub Copilot Intermediate
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/congiuluc/sparkle-copilot-intermediate-workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/congiuluc/sparkle-copilot-intermediate-workshop/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 ![Lingua](https://img.shields.io/badge/lingua-italiano-green)
 
-> Su **GHE.com** sostituite `github.com/OWNER/REPO` nel badge con `SUBDOMAIN.ghe.com/OWNER/REPO` (vedi [GHE.com](#ghecom-github-enterprise-cloud-con-data-residency)).
+> Su **GHE.com** sostituite `github.com/congiuluc/sparkle-copilot-intermediate-workshop` nel badge con `SUBDOMAIN.ghe.com/OWNER/REPO`, cioè con l'URL della vostra copia (vedi [GHE.com](#ghecom-github-enterprise-cloud-con-data-residency)).
 
 Questo repository contiene il materiale per i partecipanti al workshop **"GitHub Copilot Intermediate"**:
 
@@ -12,7 +12,7 @@ Questo repository contiene il materiale per i partecipanti al workshop **"GitHub
 - **Quando:** giovedì 10 dicembre 2026, 15:00–18:00 CET, online su Microsoft Teams
 - **Facilitatore:** Luca Congiu (Microsoft)
 
-Nei laboratori lavorerete su `sparkle-capacity-orders`, una piccola app Python per gli **ordini di capacità internazionale** di un carrier wholesale: PoP, rotte, prezzi, sconti e workflow degli ordini.
+Nei laboratori lavorerete su `sparkle-capacity-orders`, una piccola app per gli **ordini di capacità internazionale** di un carrier wholesale: PoP, rotte, prezzi, sconti e workflow degli ordini. Scegliete **Python, C# o Java**: le tre versioni usano gli stessi dati di rete. Sul sito del workshop la scheda scelta resta selezionata nei lab successivi e dopo il ricaricamento della pagina.
 Personalizzerete GitHub Copilot con istruzioni, custom agent e skill, lo collegherete a server MCP, gli farete scrivere documentazione e test e proverete la code review.
 
 > ⚠️ **Codice didattico.** Mancano volutamente documentazione e test, e le convenzioni sono incoerenti. Qualche comportamento **non rispetta** le regole di business: lo scoprirete nel Lab 4.
@@ -40,22 +40,29 @@ Bonus da fare in autonomia (circa 15'): [Lab 06 – Code review locale](docs/lab
 
 ## Quick start in 5 passi
 
-1. **Prerequisiti:** VS Code aggiornato con l'estensione GitHub Copilot Chat, Python 3.11 o superiore, git e accesso a GHE.com. Trovate tutto in [prerequisiti](docs/materiali/prerequisiti.md) e [00-setup](docs/labs/00-setup.md).
+1. **Prerequisiti:** VS Code con GitHub Copilot Chat, git, accesso a GHE.com e l'SDK del percorso scelto. Il server MCP condiviso del Lab 2 richiede Python 3.11+. Dettagli nei [prerequisiti](docs/materiali/prerequisiti.md).
 2. **Copia personale:** premete **Use this template** → *Create a new repository* nella vostra organizzazione (vedi [sotto](#come-usare-questo-repository)).
-3. **Clone e ambiente:**
+3. **Clone:** i comandi dei lab partono dalla radice del repository.
 
    ```bash
-   git clone https://SUBDOMAIN.ghe.com/OWNER/REPO.git
-   cd REPO
-   python -m venv .venv
-   # Windows: .venv\Scripts\activate   ·   Linux/macOS: source .venv/bin/activate
-   pip install -r requirements-dev.txt
+   git clone https://github.com/congiuluc/sparkle-copilot-intermediate-workshop.git
+   cd sparkle-copilot-intermediate-workshop
    ```
 
-4. **Verifica:** `./scripts/check.sh` (Linux/macOS) oppure `./scripts/check.ps1` (Windows PowerShell). In alternativa usate `python -m pytest -q`. **Tutti i test devono passare.**
+   Se lavorate sulla vostra copia su GHE.com, clonate `https://SUBDOMAIN.ghe.com/OWNER/REPO.git`.
+
+4. **Verifica:** seguite la vostra scheda nel [Setup](docs/labs/00-setup.md). **Tutti i test iniziali devono passare.**
 5. **Copilot:** aprite la cartella in VS Code, fate il login a GHE.com ([guida](docs/labs/00-setup.md#2-login-a-ghecom-da-vs-code)), aprite la Chat e scrivete `Descrivi in 3 righe cosa fa questo repository`.
 
-Comandi dell'app:
+Ogni linguaggio ha la sua cartella in `src/`. I comandi della tabella si eseguono dalla radice del repository, tranne quelli Python, che partono da `src/python`.
+
+| Percorso | Progetto | Test | Preventivo PMO–MRS, 5 Gbps per 12 mesi |
+|---|---|---|---|
+| Python 3.11+ | [src/python/](src/python/) | `cd src/python`, poi `python -m pytest -q` | `python -m capacity_orders quote PMO MRS --gbps 5 --term 12` (da `src/python`) |
+| C# (.NET 10 SDK) | [src/csharp/](src/csharp/) | `dotnet test src/csharp/Tests` | `dotnet run --project src/csharp/CapacityOrders -- quote PMO MRS 5 12` |
+| Java (JDK 17+, Maven 3.9+) | [src/java/](src/java/) | `mvn -f src/java/pom.xml test` | `mvn -f src/java/pom.xml -q compile exec:java "-Dexec.args=quote PMO MRS 5 12"` |
+
+Altri comandi dell'app Python, da `src/python`:
 
 ```bash
 python -m capacity_orders pops                               # elenco PoP
@@ -70,7 +77,7 @@ python -m capacity_orders serve --port 8080                  # API HTTP
 
 | # | Lab | Durata | Cosa farete | Guida |
 |---|---|---|---|---|
-| 00 | Setup e prerequisiti | prima del workshop | Login a GHE.com, ambiente Python, test | [00-setup.md](docs/labs/00-setup.md) |
+| 00 | Setup e prerequisiti | prima del workshop | Login a GHE.com, SDK del percorso scelto, test | [00-setup.md](docs/labs/00-setup.md) |
 | 1 | Personalizzare Copilot | 40' | `copilot-instructions.md`, istruzioni per percorso, `AGENTS.md`, custom agent, skill | [01-personalizzazione.md](docs/labs/01-personalizzazione.md) |
 | 2 | Integrazioni: MCP | 30' | GitHub MCP server su GHE.com e server MCP locale in Python | [02-mcp.md](docs/labs/02-mcp.md) |
 | 3 | Documentazione | 20' | Codice legacy, docstring, README, diagramma Mermaid, ADR | [03-documentazione.md](docs/labs/03-documentazione.md) |
@@ -105,13 +112,13 @@ Indice dei lab: [docs/labs/README.md](docs/labs/README.md).
 
 Documentazione: [Creating a repository from a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template). Disponibilità: GitHub.com ✓ · GHE.com: non documentato nelle fonti del workshop, da verificare con l'amministratore.
 
-**In alternativa: clone.** Clonate direttamente questo repository (`git clone https://SUBDOMAIN.ghe.com/OWNER/REPO.git`) e lavorate su un branch personale (`git switch -c lab/<vostro-nome>`). Per il Lab 2 (issue) e la demo del cloud agent serve un repository su cui abbiate permesso di scrittura.
+**In alternativa: clone.** Clonate direttamente questo repository (`git clone https://github.com/congiuluc/sparkle-copilot-intermediate-workshop.git`) e lavorate su un branch personale (`git switch -c lab/<vostro-nome>`). Per il Lab 2 (issue) e la demo del cloud agent serve un repository su cui abbiate permesso di scrittura.
 
 **Cosa c'è e cosa creerete voi.** La cartella `.github/` contiene solo CI e template, cioè **nessuna personalizzazione di Copilot**. I file `copilot-instructions.md`, le istruzioni, gli agent, le skill e `.mcp.json` li creerete durante i lab. Dettagli in [.github/CONTENUTO.md](.github/CONTENUTO.md).
 
-**CI.** Il workflow [ci.yml](.github/workflows/ci.yml) esegue di default solo i test già presenti (`tests/test_smoke.py`, `tests/test_mcp_server.py`). I test che aggiungerete nel Lab 4 possono **fallire di proposito** finché non correggete il codice. Per includerli, lanciate il workflow a mano con l'opzione *tutti i test*.
+**CI.** Il workflow [ci.yml](.github/workflows/ci.yml) esegue di default gli smoke test dei tre progetti e i test del server MCP. I test che aggiungerete nel Lab 4 possono **fallire di proposito** finché non correggete il codice. Per includerli, lanciate il workflow a mano con l'opzione *tutti i test*.
 
-**Senza accesso a PyPI** (per esempio dalla macchina ponte) `scripts/check.sh` usa un runner di riserva che si basa solo sulla standard library. Dettagli nella [FAQ](docs/materiali/faq.md#pip-install-bloccato--niente-pytest).
+**Senza accesso a PyPI** (per esempio dalla macchina ponte) `scripts/check.sh` esegue i test di `src/python` con un runner di riserva che si basa solo sulla standard library. Dettagli nella [FAQ](docs/materiali/faq.md#pip-install-bloccato--niente-pytest).
 
 **Sito GitHub Pages.** Prerequisiti, lab e materiali di `docs/` sono pubblicati come sito (MkDocs Material, tema chiaro/scuro e ricerca) dal workflow [pages.yml](.github/workflows/pages.yml) a ogni push su `main`.
 Prima esecuzione: *Settings → Pages → Source = GitHub Actions*. Anteprima locale:
@@ -127,31 +134,32 @@ mkdocs serve        # http://127.0.0.1:8000
 .devcontainer/     devcontainer (piano B: Codespaces o Dev Containers)
 .github/           CI, Pages, template di issue e PR, Dependabot (nessuna personalizzazione Copilot)
 .vscode/           estensioni consigliate, impostazioni d'esempio per GHE.com (commentate)
-capacity_orders/   applicazione (modelli, pricing, ordini, repository, API HTTP, CLI, legacy_billing)
-data/              rete di esempio (PoP, rotte, clienti)
+src/python/        progetto Python: capacity_orders/ (modelli, pricing, ordini, repository, API HTTP, CLI, legacy_billing),
+                   tests/ (pytest) e tools/ (server MCP di esempio per il Lab 2)
+src/csharp/        progetto C#: CapacityOrders/ e Tests/ (xUnit)
+src/java/          progetto Java: pom.xml, src/main e src/test (JUnit, Maven)
+data/              rete di esempio (PoP, rotte, clienti), condivisa dai tre progetti
 docs/              sito GitHub Pages (index.md, stylesheets/, assets/)
 docs/adr/          Architecture Decision Records
 docs/labs/         guide dei laboratori 00–06
 docs/materiali/    prerequisiti, cheat sheet, glossario, FAQ, risorse, fonti verificate
 docs/slide.md      indice delle slide
 scripts/           check (Python + test), runner di riserva, verifica link, pubblicazione
-tests/             test (pytest)
-tools/             server MCP di esempio per il Lab 2
 ```
 
 ---
 
 ## GHE.com (GitHub Enterprise Cloud con data residency)
 
-TI Sparkle usa **GHE.com con data residency UE**. Ovunque trovate `SUBDOMAIN`, sostituitelo con il sottodominio della vostra enterprise e `OWNER/REPO` con organizzazione e nome del repository.
+TI Sparkle usa **GHE.com con data residency UE**. Ovunque trovate `SUBDOMAIN`, sostituitelo con il sottodominio della vostra enterprise e `OWNER/REPO` con organizzazione e nome della vostra copia del repository.
 
 | Cosa | GitHub.com | GHE.com | Fonte |
 |---|---|---|---|
-| URL del repository | `https://github.com/OWNER/REPO` | `https://SUBDOMAIN.ghe.com/OWNER/REPO` | – |
+| URL del repository | `https://github.com/congiuluc/sparkle-copilot-intermediate-workshop` | `https://SUBDOMAIN.ghe.com/OWNER/REPO` | – |
 | Login VS Code | predefinito | "Continue with GHE.com" oppure `github-enterprise.uri` + `github.copilot.advanced.authProvider` (esempio commentato in [.vscode/settings.json](.vscode/settings.json)) | [Authenticate to GHE.com](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-in-your-ide/set-up-copilot/authenticate-to-ghecom) |
 | Login Copilot CLI | `copilot login` | `copilot login --host https://SUBDOMAIN.ghe.com` (oppure `COPILOT_GH_HOST` / `GH_HOST`) | [Authenticate to GHE.com](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-in-your-ide/set-up-copilot/authenticate-to-ghecom) |
 | GitHub MCP server remoto | `https://api.githubcopilot.com/mcp/` | `https://copilot-api.SUBDOMAIN.ghe.com/mcp` | [github-mcp-server](https://github.com/github/github-mcp-server) |
-| Badge CI | `https://github.com/OWNER/REPO/...` | `https://SUBDOMAIN.ghe.com/OWNER/REPO/...` | – |
+| Badge CI | `https://github.com/congiuluc/sparkle-copilot-intermediate-workshop/...` | `https://SUBDOMAIN.ghe.com/OWNER/REPO/...` | – |
 
 Con data residency funzionano su GHE.com tutte le funzionalità Copilot **GA**. Le funzionalità in **preview** potrebbero arrivare solo al GA ([fonte](https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/github-copilot-with-data-residency) · [annuncio 13/04/2026](https://github.blog/changelog/2026-04-13-copilot-data-residency-in-us-eu-and-fedramp-compliance-now-available/)).
 In ogni lab trovate per ogni funzionalità la disponibilità su GitHub.com e GHE.com.

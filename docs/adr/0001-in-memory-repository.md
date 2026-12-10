@@ -13,14 +13,16 @@ nessun broker), facile da avviare in laboratorio e nei test automatici.
 
 ## Decisione
 
-Usiamo un repository **in memoria** (`InMemoryOrderRepository`) basato su dizionari Python.
+Nel progetto Python usiamo un repository **in memoria** (`InMemoryOrderRepository`) basato su dizionari.
 Clienti, PoP e rotte vengono caricati all'avvio da `data/network.json`.
 L'accesso ai dati passa sempre dal repository, così da poterlo sostituire in futuro
 con un'implementazione persistente (es. PostgreSQL) senza modificare `OrderService`.
 
+Anche i progetti didattici C# e Java conservano gli ordini in memoria, ma la mappa appartiene direttamente a `OrderService`. Entrambi leggono clienti e rotte dallo stesso `data/network.json`.
+
 ## Conseguenze
 
-- ✅ Zero dipendenze: si usa solo la standard library.
+- ✅ Nessun database da installare; l'app Python usa solo la standard library.
 - ✅ Test veloci e deterministici.
 - ❌ I dati si perdono al riavvio del processo.
 - ❌ Nessuna gestione della concorrenza tra più istanze del servizio.

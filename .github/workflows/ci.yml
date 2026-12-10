@@ -1,8 +1,8 @@
 # CI del repository del workshop GitHub Copilot Intermediate.
 #
 # NOTA: di default la CI esegue solo i test GIÀ PRESENTI nel repository
-# (tests/test_smoke.py e tests/test_mcp_server.py).
-# I test aggiunti dai partecipanti nel Lab 4 (es. tests/test_pricing.py, tests/test_orders.py)
+# (Python smoke and MCP tests, Java SmokeTest, C# SmokeTests).
+# I test aggiunti dai partecipanti nel Lab 4 (es. src/python/tests/test_pricing.py, src/python/tests/test_orders.py)
 # possono fallire di proposito finché il difetto nel codice non viene corretto:
 # per eseguire TUTTI i test lanciate il workflow a mano (Run workflow) con "tutti_i_test" = true.
 #
@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       tutti_i_test:
-        description: "Esegui tutti i test in tests/, compresi quelli del Lab 4 (possono fallire di proposito)"
+        description: "Run all tests in each language, including Lab 4 exercises"
         type: boolean
         default: false
 
@@ -34,6 +34,9 @@ jobs:
     name: Test (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src/python
     strategy:
       fail-fast: false
       matrix:
@@ -47,7 +50,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-          cache-dependency-path: requirements-dev.txt
+          cache-dependency-path: src/python/requirements-dev.txt
 
       - name: Install dev dependencies
         run: |
@@ -59,12 +62,44 @@ jobs:
           TUTTI_I_TEST: ${{ inputs.tutti_i_test }}
         run: |
           if [ "${TUTTI_I_TEST:-false}" = "true" ]; then
-            echo "Esecuzione di TUTTI i test in tests/"
+            echo "Esecuzione di TUTTI i test in src/python/tests/"
             python -m pytest -q
           else
             echo "Esecuzione dei soli test esistenti (default)"
             python -m pytest -q tests/test_smoke.py tests/test_mcp_server.py
           fi
+
+  java:
+    name: Test (Java)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Run smoke tests
+        if: ${{ !inputs.tutti_i_test }}
+        run: mvn -B -f src/java/pom.xml -Dtest=SmokeTest test
+      - name: Run all tests
+        if: ${{ inputs.tutti_i_test }}
+        run: mvn -B -f src/java/pom.xml test
+
+  csharp:
+    name: Test (C#)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Run smoke tests
+        if: ${{ !inputs.tutti_i_test }}
+        run: dotnet test src/csharp/Tests --filter FullyQualifiedName~SmokeTests
+      - name: Run all tests
+        if: ${{ inputs.tutti_i_test }}
+        run: dotnet test src/csharp/Tests
 
   docs:
     name: Link relativi nei Markdown

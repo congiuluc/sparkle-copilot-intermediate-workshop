@@ -18,17 +18,39 @@ Fonti: [Use code review](https://docs.github.com/en/copilot/how-tos/use-copilot-
 ## Passo A – Preparare una modifica "sbagliata" (3')
 
 1. Partite da un working tree pulito (`git status` senza modifiche).
-2. In [capacity_orders/pricing.py](../../capacity_orders/pricing.py) sostituite il corpo di `monthly_price` con questa versione, che introduce **volutamente** `float` negli importi e un arrotondamento sbagliato:
+2. Introducete **volutamente** una conversione in virgola mobile e un arrotondamento diverso nel calcolo del canone:
 
-   ```python
-       def monthly_price(self, a_end: str, z_end: str, bandwidth_gbps: int, term_months: int) -> Decimal:
-           price = float(self.price_per_gbps(a_end, z_end)) * bandwidth_gbps
-           price = price * (1 - float(self.volume_discount(bandwidth_gbps)))
-           price = price * (1 - self.term_discount(term_months))
-           return round(price, 2)
-   ```
+=== "Python"
 
-3. **Non fate commit.** Lanciate i test (`python -m pytest -q` o `./scripts/check.sh`): alcuni potrebbero fallire, ed è un altro indizio.
+    In [pricing.py](../../src/python/capacity_orders/pricing.py), sostituite solo il `return` finale di `monthly_price` con:
+
+    ```python
+    return round(float(price), 2)
+    ```
+
+    Eseguite `python -m pytest -q` da `src/python`.
+
+=== "C#"
+
+    In [PricingService.cs](../../src/csharp/CapacityOrders/PricingService.cs), sostituite solo il `return` finale di `MonthlyPrice` con:
+
+    ```csharp
+    return (decimal)Math.Round((double)price, 2);
+    ```
+
+    Eseguite `dotnet test src/csharp/Tests`.
+
+=== "Java"
+
+    In [PricingService.java](../../src/java/src/main/java/workshop/PricingService.java), assegnate il prodotto di `monthlyPrice` a `BigDecimal price` invece di restituirlo. Togliete `.setScale(...)` e terminate con:
+
+    ```java
+    return BigDecimal.valueOf(Math.rint(price.doubleValue() * 100) / 100);
+    ```
+
+    Eseguite `mvn -f src/java/pom.xml test`.
+
+**Non fate commit.** Se i test passano, la review rileva comunque il problema?
 
 ---
 
@@ -37,7 +59,7 @@ Fonti: [Use code review](https://docs.github.com/en/copilot/how-tos/use-copilot-
 `GitHub.com ✓ · GHE.com: GA, nessuna pagina specifica` – [Use code review](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review) · [Smart actions](https://code.visualstudio.com/docs/editing/copilot-smart-actions)
 
 **1. Review di una selezione**
-- Selezionate il metodo `monthly_price`, poi tasto destro → **Review**.
+- Selezionate il metodo appena modificato, poi tasto destro → **Review**.
 - I commenti compaiono nel pannello **Comments** e inline nell'editor.
 
 **2. Review delle modifiche non committate**
@@ -73,9 +95,9 @@ Login su GHE.com: `copilot login --host https://SUBDOMAIN.ghe.com` ([fonte](http
 
 ```text
 copilot
-> /review Concentrati su importi monetari e arrotondamenti in capacity_orders/pricing.py
+> /review Concentrati su importi monetari e arrotondamenti nel file di pricing modificato
 > /diff
-> /rubber-duck Il mio piano è tornare a Decimal in monthly_price: cosa mi sfugge?
+> /rubber-duck Il mio piano è mantenere il tipo decimale fino all'arrotondamento finale: cosa mi sfugge?
 ```
 
 | Comando | Cosa fa |
@@ -101,7 +123,7 @@ Le skill con un nome orientato alla review (es. `.github/skills/code-review`) ha
 
    ```markdown
    # Linee guida di review – sparkle-capacity-orders
-   - Segnala ogni uso di float per importi in EUR.
+   - Segnala ogni conversione da decimale a virgola mobile binaria per importi in EUR.
    ```
 
 2. Ripetete la review delle modifiche non committate in VS Code e, se l'avete, `/review` nella CLI.
@@ -109,11 +131,11 @@ Le skill con un nome orientato alla review (es. `.github/skills/code-review`) ha
 
 | Aspetto | Prima della regola | Dopo la regola |
 |---|---|---|
-| Copilot segnala i `float` in `monthly_price`? | | |
-| Segnala l'arrotondamento con `round()` invece di `quantize(..., ROUND_HALF_UP)`? | | |
-| Segnala il tipo di ritorno non più `Decimal`? | | |
+| Copilot segnala la conversione in virgola mobile? | | |
+| Segnala l'arrotondamento dei valori a metà verso il pari anziché lontano dallo zero? | | |
+| Distingue il tipo restituito dalla precisione persa durante il calcolo? | | |
 | Cita la regola di `REVIEW.md` o delle istruzioni? | | |
-| Segnala anche i `float` già presenti nel file (es. `TERM_DISCOUNTS`)? | | |
+| Segnala anche i valori in virgola mobile già presenti nel file? | | |
 
 > La pagina ufficiale elenca `REVIEW.md` tra i file di personalizzazione della code review. Non dice esplicitamente se **ogni** client locale lo legge: verificatelo con questo esperimento.
 
@@ -134,10 +156,29 @@ Demo con PR: [05 – sezione 3](05-bonus-cli-cloud-agent-review.md#3-copilot-cod
 
 ## Passo F – Pulizia (1')
 
-```bash
-git restore capacity_orders/pricing.py   # annulla la modifica "sbagliata"
-git status
-```
+Annullate solo la modifica sperimentale, poi rilanciate i test:
+
+=== "Python"
+
+    ```bash
+    git restore src/python/capacity_orders/pricing.py
+    cd src/python
+    python -m pytest -q
+    ```
+
+=== "C#"
+
+    ```bash
+    git restore src/csharp/CapacityOrders/PricingService.cs
+    dotnet test src/csharp/Tests
+    ```
+
+=== "Java"
+
+    ```bash
+    git restore src/java/src/main/java/workshop/PricingService.java
+    mvn -f src/java/pom.xml test
+    ```
 
 Decidete se tenere `REVIEW.md`: se lo committate, verrà usato anche dalla code review sulle PR.
 
@@ -146,9 +187,9 @@ Decidete se tenere `REVIEW.md`: se lo committate, verrà usato anche dalla code 
 - [ ] Review di una selezione eseguita (tasto destro → Review).
 - [ ] Review delle modifiche non committate eseguita da Source Control.
 - [ ] (Facoltativo) `/review` e `/diff` provati nella Copilot CLI.
-- [ ] Regola "Segnala ogni uso di float per importi in EUR" aggiunta e review ripetuta.
+- [ ] Regola sugli importi in EUR aggiunta e review ripetuta.
 - [ ] Tabella di confronto compilata.
-- [ ] `pricing.py` ripristinato e test di nuovo verdi.
+- [ ] File di pricing ripristinato e test di nuovo verdi.
 
 ---
 

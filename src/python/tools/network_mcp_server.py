@@ -4,7 +4,7 @@ Implementa JSON-RPC 2.0 su stdio, un messaggio JSON per riga, usando solo la
 standard library. Metodi gestiti: initialize, notifications/initialized,
 ping, tools/list, tools/call. Tool esposti: list_pops, get_route, quote_price.
 
-Uso: python tools/network_mcp_server.py [--data path/to/network.json]
+Uso: python src/python/tools/network_mcp_server.py [--data path/to/network.json]
 I log vanno su stderr: stdout è riservato ai messaggi del protocollo.
 """
 

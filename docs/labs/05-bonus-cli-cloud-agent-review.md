@@ -48,13 +48,32 @@ copilot login --host https://SUBDOMAIN.ghe.com
 **Script della demo:**
 
 ```bash
-cd REPO
+cd sparkle-copilot-intermediate-workshop
 copilot
 > /model
 > /agent            # scegliere "Revisore Pricing"
-> Rivedi capacity_orders/legacy_billing.py e proponi 3 miglioramenti, senza modificare file
-> /delegate Aggiungi type hint completi a capacity_orders/repository.py con test invariati
 ```
+
+=== "Python"
+
+    ```text
+    Rivedi src/python/capacity_orders/legacy_billing.py e proponi 3 miglioramenti senza modificare file.
+    /delegate Aggiungi type hint a src/python/capacity_orders/repository.py senza cambiare il comportamento né i test.
+    ```
+
+=== "C#"
+
+    ```text
+    Rivedi src/csharp/CapacityOrders/LegacyBilling.cs e proponi 3 miglioramenti senza modificare file.
+    /delegate Rendi espliciti i parametri di Calc2 nei punti di chiamata C# con argomenti denominati. Lascia invariati i test.
+    ```
+
+=== "Java"
+
+    ```text
+    Rivedi src/java/src/main/java/workshop/LegacyBilling.java e proponi 3 miglioramenti senza modificare file.
+    /delegate Dai nomi espliciti ai parametri di calc2 nel progetto Java. Lascia invariati comportamento e test.
+    ```
 
 ---
 
@@ -93,15 +112,38 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install dev dependencies
-        run: pip install -r requirements-dev.txt
-      - name: Smoke check
-        run: python -m pytest -q tests/test_smoke.py
 ```
+
+Sotto `steps`, dopo `Checkout`, aggiungete i passi del vostro percorso con la stessa indentazione:
+
+=== "Python"
+
+    ```yaml
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - run: pip install -r src/python/requirements-dev.txt
+    - run: python -m pytest -q src/python/tests/test_smoke.py
+    ```
+
+=== "C#"
+
+    ```yaml
+    - uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: "10.0.x"
+    - run: dotnet test src/csharp/Tests --filter FullyQualifiedName~SmokeTests
+    ```
+
+=== "Java"
+
+    ```yaml
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: "17"
+    - run: mvn -f src/java/pom.xml -Dtest=SmokeTest test
+    ```
 
 > Su GHE.com verificate con l'amministratore quali runner (`runs-on`) sono disponibili.
 
@@ -121,11 +163,11 @@ Esempio di `REVIEW.md` per questo repository:
 
 ```markdown
 # Linee guida di review – sparkle-capacity-orders
-- Importi monetari: solo decimal.Decimal; segnala ogni float usato per denaro.
+- Importi monetari: usa il tipo decimale stabilito nel Lab 1; segnala la virgola mobile binaria per denaro.
 - Ogni modifica a pricing o workflow deve avere test sui valori di confine.
-- Le transizioni di stato devono passare da ALLOWED_TRANSITIONS.
-- Messaggi di errore in italiano.
-- Segnala modifiche a capacity_orders/legacy_billing.py: richiedono approvazione di Billing.
+- Le transizioni di stato devono rispettare la tabella del progetto.
+- Messaggi di errore in inglese.
+- Segnala modifiche al calcolo di fatturazione legacy: richiedono approvazione di Billing.
 ```
 
 **Demo:**

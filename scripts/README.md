@@ -2,7 +2,7 @@
 
 | Script | A cosa serve |
 |---|---|
-| [check.sh](check.sh) / [check.ps1](check.ps1) | Verificano Python ≥ 3.11 ed eseguono i test con pytest. Se pytest manca usano il runner di riserva |
+| [check.sh](check.sh) / [check.ps1](check.ps1) | Verificano Python ≥ 3.11 ed eseguono i test di `src/python` con pytest. Se pytest manca usano il runner di riserva |
 | [mini_pytest.py](mini_pytest.py) | Runner di test di riserva, solo standard library (sottoinsieme di pytest usato nei lab) |
 | [check_links.py](check_links.py) | Controlla link relativi e ancore nei file Markdown (usato anche in CI) |
 | [mkdocs_hooks.py](mkdocs_hooks.py) | Hook MkDocs del sito GitHub Pages: trasforma i link a file fuori da `docs/` in URL del repository |
@@ -11,7 +11,7 @@
 ## Verifica locale
 
 ```bash
-./scripts/check.sh                  # Linux/macOS (argomenti passati a pytest, default -q)
+./scripts/check.sh                  # Linux/macOS (argomenti passati a pytest da src/python, default -q)
 python scripts/check_links.py
 ```
 

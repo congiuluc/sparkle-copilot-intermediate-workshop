@@ -6,8 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "sparkle-capacity-orders"
 version = "0.1.0"
 description = "App di esempio per il workshop GitHub Copilot Intermediate: ordini di capacità internazionale"
-readme = "README.md"
-license = { file = "LICENSE" }
+license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = []
 

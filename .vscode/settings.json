@@ -1,7 +1,7 @@
 {
   // Test con pytest dal Test Explorer di VS Code (Lab 4).
   "python.testing.pytestEnabled": true,
-  "python.testing.pytestArgs": ["tests"]
+  "python.testing.pytestArgs": ["src/python/tests"]
 
   // ---------------------------------------------------------------------------
   // ESEMPIO – Login di GitHub Copilot su GHE.com (data residency). NON ATTIVO.
