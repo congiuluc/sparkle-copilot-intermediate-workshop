@@ -1,0 +1,131 @@
+# Sito GitHub Pages del workshop (MkDocs + Material for MkDocs).
+# Build locale:  pip install -r requirements-docs.txt && mkdocs serve
+# Pubblicazione: .github/workflows/pages.yml
+#
+# SITE_URL e REPO_URL vengono impostati dal workflow (funziona anche su GHE.com).
+site_name: GitHub Copilot Intermediate
+site_description: Workshop GitHub Copilot Intermediate – prerequisiti, laboratori e materiali
+site_author: Luca Congiu (Microsoft)
+site_url: !ENV [SITE_URL, ""]
+repo_url: !ENV [REPO_URL, "https://github.com/OWNER/REPO"]
+repo_name: !ENV [REPO_NAME, "OWNER/REPO"]
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Workshop GitHub Copilot Intermediate contributors · MIT
+
+docs_dir: docs
+hooks:
+  - scripts/mkdocs_hooks.py
+
+extra:
+  repo_branch: main
+
+theme:
+  name: material
+  language: it
+  icon:
+    logo: octicons/copilot-24
+    repo: fontawesome/brands/github
+  favicon: assets/favicon.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Tema chiaro
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Tema scuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Tema di sistema
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - content.tooltips
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search:
+      lang: it
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      # GitHub-compatible anchors (keeps accents and double hyphens)
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+validation:
+  links:
+    anchors: warn
+
+nav:
+  - Home: index.md
+  - Prerequisiti:
+      - Prima del workshop: materiali/prerequisiti.md
+      - "00 · Setup": labs/00-setup.md
+  - Laboratori:
+      - labs/README.md
+      - "1 · Personalizzazione": labs/01-personalizzazione.md
+      - "2 · MCP": labs/02-mcp.md
+      - "3 · Documentazione": labs/03-documentazione.md
+      - "4 · Test": labs/04-test.md
+      - "05 · Demo CLI e cloud agent": labs/05-bonus-cli-cloud-agent-review.md
+      - "06 · Bonus code review": labs/06-code-review-locale.md
+  - Materiali:
+      - Cheat sheet: materiali/cheat-sheet.md
+      - Glossario: materiali/glossario.md
+      - FAQ: materiali/faq.md
+      - Risorse: materiali/risorse.md
+      - Fonti verificate: materiali/fonti-verificate.md
+      - Slide: slide.md
+      - "ADR 0001": adr/0001-in-memory-repository.md

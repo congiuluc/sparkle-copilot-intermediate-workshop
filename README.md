@@ -113,14 +113,23 @@ Documentazione: [Creating a repository from a template](https://docs.github.com/
 
 **Senza accesso a PyPI** (per esempio dalla macchina ponte) `scripts/check.sh` usa un runner di riserva che si basa solo sulla standard library. Dettagli nella [FAQ](docs/materiali/faq.md#pip-install-bloccato--niente-pytest).
 
+**Sito GitHub Pages.** Prerequisiti, lab e materiali di `docs/` sono pubblicati come sito (MkDocs Material, tema chiaro/scuro e ricerca) dal workflow [pages.yml](.github/workflows/pages.yml) a ogni push su `main`.
+Prima esecuzione: *Settings → Pages → Source = GitHub Actions*. Anteprima locale:
+
+```bash
+pip install -r requirements-docs.txt
+mkdocs serve        # http://127.0.0.1:8000
+```
+
 ### Struttura
 
 ```
 .devcontainer/     devcontainer (piano B: Codespaces o Dev Containers)
-.github/           CI, template di issue e PR, Dependabot (nessuna personalizzazione Copilot)
+.github/           CI, Pages, template di issue e PR, Dependabot (nessuna personalizzazione Copilot)
 .vscode/           estensioni consigliate, impostazioni d'esempio per GHE.com (commentate)
 capacity_orders/   applicazione (modelli, pricing, ordini, repository, API HTTP, CLI, legacy_billing)
 data/              rete di esempio (PoP, rotte, clienti)
+docs/              sito GitHub Pages (index.md, stylesheets/, assets/)
 docs/adr/          Architecture Decision Records
 docs/labs/         guide dei laboratori 00–06
 docs/materiali/    prerequisiti, cheat sheet, glossario, FAQ, risorse, fonti verificate

@@ -7,6 +7,7 @@ In questo repository la cartella `.github/` contiene **solo** automazione e temp
 | File | A cosa serve | GitHub.com | GHE.com |
 |---|---|---|---|
 | [workflows/ci.yml](workflows/ci.yml) | CI: test con Python 3.11 e 3.12 e controllo dei link nei Markdown. Di default esegue solo i test già presenti | ✓ | non documentato nelle fonti del workshop (runner da verificare con l'admin) |
+| [workflows/pages.yml](workflows/pages.yml) | Sito GitHub Pages: build di `docs/` con MkDocs Material e pubblicazione a ogni push su `main` | ✓ | non documentato nelle fonti del workshop (Pages da verificare con l'admin) |
 | [ISSUE_TEMPLATE/](ISSUE_TEMPLATE/) | Modelli di issue: **Domanda** e **Problema in un lab** | ✓ | non documentato nelle fonti del workshop |
 | [PULL_REQUEST_TEMPLATE.md](PULL_REQUEST_TEMPLATE.md) | Checklist delle PR: test, istruzioni Copilot, review di Copilot | ✓ | non documentato nelle fonti del workshop |
 | [dependabot.yml](dependabot.yml) | Aggiornamenti settimanali di pip e GitHub Actions | ✓ | non documentato nelle fonti del workshop |
